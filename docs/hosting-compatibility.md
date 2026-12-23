@@ -1,0 +1,9 @@
+# Stable add-in hosting and repository rename
+
+The installed newsletter-manager, paperless-ngx and unsubscribe-manager add-ins rely on `https://bmwfan.github.io/outlook-addins/`. Their manifest IDs, permissions, support and taskpane paths, icon URLs and authentication redirect origins remain unchanged through the GitHub repository rename to `outlook-mailbox-addins`.
+
+The approved public root Pages repository [BMWfan.github.io](https://github.com/BMWfan/BMWfan.github.io) mirrors the current public files under that exact path. Initial snapshot: `9724b5b53517c79304ad0d37e65b1ae93d47560d`; mirror PR [BMWfan.github.io#1](https://github.com/BMWfan/BMWfan.github.io/pull/1). Git blob SHA-1 validation and all three manifest resource path checks passed in CI. The root site marker is available at [migration-check.txt](https://bmwfan.github.io/migration-check.txt). The add-in repository remains the source of truth.
+
+For changes to an add-in, coordinate a separately reviewed compatibility-host PR with matching updated source blob hashes and manifest paths before product publication. Check all hosted asset and support URLs over HTTPS after deployment. Do not copy private files, credentials, grant new permissions, or change existing client manifests unless explicitly approved. Do not reuse the original repository slug because existing GitHub redirects would be lost.
+
+Only rename once the mirror deployment and original endpoints are verified. Immediately check the existing paths after the rename; if any fail, stop, revert the repository name while retaining both source and mirror, then verify the published endpoints. Existing installations must not be reinstalled or altered as part of this migration. Live Office/Graph/Paperless functionality requires separate approved test scope; static HTTP verification does not exercise authentication or mailbox operations.
